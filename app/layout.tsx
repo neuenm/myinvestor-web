@@ -25,7 +25,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en'>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-blue-50`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-blue-50 px-4 md:px-12 py-6 min-h-screen`}
+      >
         <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
