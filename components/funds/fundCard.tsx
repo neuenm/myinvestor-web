@@ -1,6 +1,7 @@
 import React from 'react';
 import { Fund } from '@/services/fundsService';
 import { Button } from '@/components';
+import BuyFund from '@/app/funds/buyFund';
 
 const FundCard = ({ fund }: { fund: Fund }) => {
   return (
@@ -80,9 +81,7 @@ const FundCard = ({ fund }: { fund: Fund }) => {
 
       {/* Contract button */}
       <div className='p-4 bg-gray-50 border-t border-gray-100'>
-        <Button variant='primary' size='lg' className='w-full'>
-          Contract
-        </Button>
+        <BuyFund fund={fund} />
       </div>
     </div>
   );

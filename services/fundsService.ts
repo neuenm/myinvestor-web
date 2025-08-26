@@ -32,3 +32,10 @@ export async function getFunds(
 ): Promise<FundsResponse> {
   return api.fetchWrapper(`/funds?page=${page}&limit=${limit}`, options);
 }
+
+export async function buyFund(fundId: string, quantity: number) {
+  return api.fetchWrapper(`/funds/${fundId}/buy`, {
+    method: 'POST',
+    body: JSON.stringify({ quantity }),
+  });
+}
