@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import QueryProvider from '@/components/providers/QueryProvider';
+import { LateralMenu } from '@/components';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -28,7 +29,14 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-blue-50 px-4 md:px-12 py-6 min-h-screen`}
       >
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          <div className='flex flex-col md:flex-row '>
+            <div className='w-full md:w-1/4 pt-6'>
+              <LateralMenu />
+            </div>
+            <div className='w-full md:w-3/4'>{children}</div>
+          </div>
+        </QueryProvider>
       </body>
     </html>
   );

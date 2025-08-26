@@ -7,3 +7,4 @@ export { default as Container } from './common/container';
 export { default as ProfitabilityItem } from './common/profitabilityItem';
 export { default as PortfolioItem } from './common/portfolioItem';
 export { default as EmptyList } from './common/emptyList';
+export { default as LateralMenu } from './common/lateralMenu';
