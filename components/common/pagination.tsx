@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
+import Button from './button';
 
 interface PaginationProps {
   currentPage: number;
@@ -98,17 +99,15 @@ const Pagination = ({
             <span className='text-sm text-gray-600'>Mostrar:</span>
             <div className='flex gap-1'>
               {[6, 12, 18, 24].map((limit) => (
-                <button
+                <Button
                   key={limit}
                   onClick={() => handleLimitChange(limit)}
-                  className={`px-3 py-1 text-sm rounded-md border transition-colors ${
-                    limit === itemsPerPage
-                      ? 'bg-blue-600 text-white border-blue-600'
-                      : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
-                  }`}
+                  variant={limit === itemsPerPage ? 'primary' : 'outline'}
+                  size='sm'
+                  className='px-3 py-1'
                 >
                   {limit}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -119,12 +118,13 @@ const Pagination = ({
       <div className='flex items-center justify-center gap-2'>
         {/* Previous page */}
         {currentPage > 1 && (
-          <button
+          <Button
             onClick={() => router.push(createUrl(currentPage - 1), { scroll: false })}
-            className='px-4 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 text-gray-700 transition-colors'
+            variant='outline'
+            size='sm'
           >
             ← Anterior
-          </button>
+          </Button>
         )}
 
         {/* Page numbers */}
@@ -137,16 +137,13 @@ const Pagination = ({
             return (
               <React.Fragment key={pageNum}>
                 {showEllipsisBefore && <span className='px-2 py-2 text-gray-400'>...</span>}
-                <button
+                <Button
                   onClick={() => router.push(createUrl(pageNum), { scroll: false })}
-                  className={`px-3 py-2 text-sm rounded-md border transition-colors ${
-                    pageNum === currentPage
-                      ? 'bg-blue-600 text-white border-blue-600'
-                      : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
-                  }`}
+                  variant={pageNum === currentPage ? 'primary' : 'outline'}
+                  size='sm'
                 >
                   {pageNum}
-                </button>
+                </Button>
               </React.Fragment>
             );
           })}
@@ -154,12 +151,13 @@ const Pagination = ({
 
         {/* Next page */}
         {currentPage < totalPages && (
-          <button
+          <Button
             onClick={() => router.push(createUrl(currentPage + 1), { scroll: false })}
-            className='px-4 py-2 text-sm bg-white border border-gray-300 rounded-md hover:bg-gray-50 text-gray-700 transition-colors'
+            variant='outline'
+            size='sm'
           >
             Siguiente →
-          </button>
+          </Button>
         )}
       </div>
     </div>

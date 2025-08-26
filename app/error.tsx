@@ -1,5 +1,7 @@
 'use client';
 
+import Button from '@/components/common/button';
+
 interface ErrorProps {
   error: Error & { digest?: string };
   reset: () => void;
@@ -7,7 +9,7 @@ interface ErrorProps {
 
 export default function Error({ error, reset }: ErrorProps) {
   return (
-    <div className='min-h-screen flex items-center justify-center bg-gray-50 px-4'>
+    <div className='min-h-screen flex items-center justify-center px-4'>
       <div className='max-w-md w-full bg-white rounded-lg shadow-lg p-8 text-center'>
         <div className='mb-6'>
           <div className='mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100'>
@@ -34,19 +36,17 @@ export default function Error({ error, reset }: ErrorProps) {
         </p>
 
         <div className='space-y-3'>
-          <button
-            onClick={reset}
-            className='w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors duration-200'
-          >
+          <Button onClick={reset} className='w-full' variant='primary'>
             Intentar de nuevo
-          </button>
+          </Button>
 
-          <button
+          <Button
             onClick={() => (window.location.href = '/')}
-            className='w-full bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 transition-colors duration-200'
+            className='w-full'
+            variant='secondary'
           >
             Volver al inicio
-          </button>
+          </Button>
         </div>
 
         {process.env.NODE_ENV === 'development' && (

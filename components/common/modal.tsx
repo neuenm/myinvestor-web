@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, ReactNode } from 'react';
+import React, { ReactNode, useEffect, useRef } from 'react';
+import Button from './button';
 
 interface ModalProps {
   isOpen: boolean;
@@ -81,9 +82,11 @@ export default function Modal({
           <div className='flex items-center justify-between p-6 border-b border-gray-200'>
             {title && <h2 className='text-xl font-semibold text-gray-900'>{title}</h2>}
             {showCloseButton && (
-              <button
+              <Button
                 onClick={handleClose}
-                className='ml-auto p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors'
+                className='ml-auto p-2'
+                variant='ghost'
+                size='icon'
                 aria-label='Cerrar modal'
               >
                 <svg className='w-5 h-5' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
@@ -94,7 +97,7 @@ export default function Modal({
                     d='M6 18L18 6M6 6l12 12'
                   />
                 </svg>
-              </button>
+              </Button>
             )}
           </div>
         )}
