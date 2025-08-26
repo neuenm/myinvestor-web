@@ -1,6 +1,5 @@
 import React from 'react';
 import { Fund } from '@/services/fundsService';
-import { Button } from '@/components';
 import BuyFund from '@/app/funds/buyFund';
 
 const FundCard = ({ fund }: { fund: Fund }) => {
