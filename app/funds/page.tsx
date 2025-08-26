@@ -1,6 +1,6 @@
 import React from 'react';
 import { getFunds, Fund } from '@/services/fundsService';
-import { FundCard, Pagination } from '@/components';
+import { FundCard, Pagination, Container, EmptyList } from '@/components';
 
 interface FundsProps {
   searchParams: Promise<{ page?: string; limit?: string }>;
@@ -16,24 +16,31 @@ export default async function Funds({ searchParams }: FundsProps) {
   });
 
   return (
-    <div className='p-6 bg-blue-50 min-h-screen'>
-      <h1 className='text-2xl font-bold mb-6 text-gray-800'>Investment Funds</h1>
-
+    <Container title='Fondos de inversión'>
       {/* Funds grid */}
-      <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-8'>
-        {fundsData.map((fund: Fund) => (
-          <FundCard key={fund.id} fund={fund} />
-        ))}
-      </div>
+      {fundsData.length > 0 ? (
+        <>
+          <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-8'>
+            {fundsData.map((fund: Fund) => (
+              <FundCard key={fund.id} fund={fund} />
+            ))}
+          </div>
 
-      {/* Pagination component */}
-      <Pagination
-        currentPage={pagination.page}
-        totalPages={pagination.totalPages}
-        totalItems={pagination.totalFunds}
-        itemsPerPage={limitPerPage}
-        entityName='funds'
-      />
-    </div>
+          {/* Pagination component */}
+          <Pagination
+            currentPage={pagination.page}
+            totalPages={pagination.totalPages}
+            totalItems={pagination.totalFunds}
+            itemsPerPage={limitPerPage}
+            entityName='funds'
+          />
+        </>
+      ) : (
+        <EmptyList
+          title='No hay fondos disponibles'
+          description='No se encontraron fondos de inversión en este momento. Intenta más tarde o contacta con soporte.'
+        />
+      )}
+    </Container>
   );
 }

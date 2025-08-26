@@ -123,11 +123,11 @@ export default function BuyFund({ fund }: { fund: Fund }) {
   return (
     <div>
       <Button className='w-full' onClick={openModal}>
-        Buy Fund
+        Comprar fondo
       </Button>
 
       {/* Modal de compra */}
-      <Modal isOpen={isOpen} onClose={closeModal} title={`Buy ${fund.name}`} size='lg'>
+      <Modal isOpen={isOpen} onClose={closeModal} title={`Compra de ${fund.name}`} size='lg'>
         <div className='space-y-4'>
           <p className='text-gray-600'>Complete los datos para comprar {fund.name}</p>
 
