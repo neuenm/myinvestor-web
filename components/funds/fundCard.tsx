@@ -1,6 +1,7 @@
 import React from 'react';
 import { Fund } from '@/services/fundsService';
 import BuyFund from '@/app/funds/buyFund';
+import { ProfitabilityItem } from '@/components';
 
 const FundCard = ({ fund }: { fund: Fund }) => {
   return (
@@ -33,47 +34,11 @@ const FundCard = ({ fund }: { fund: Fund }) => {
         {/* Profitability */}
         <div>
           <p className='text-xs text-gray-500 mb-2'>Profitability (%)</p>
-          <div className='grid grid-cols-5 gap-2 text-xs'>
-            <div className='text-center'>
-              <p className='text-gray-500 mb-1'>YTD</p>
-              <p
-                className={`font-semibold ${
-                  fund.profitability.YTD >= 0 ? 'text-green-600' : 'text-red-600'
-                }`}
-              >
-                {(fund.profitability.YTD * 100).toFixed(1)}
-              </p>
-            </div>
-            <div className='text-center'>
-              <p className='text-gray-500 mb-1'>1 year</p>
-              <p
-                className={`font-semibold ${
-                  fund.profitability.oneYear >= 0 ? 'text-green-600' : 'text-red-600'
-                }`}
-              >
-                {(fund.profitability.oneYear * 100).toFixed(1)}
-              </p>
-            </div>
-            <div className='text-center'>
-              <p className='text-gray-500 mb-1'>3 years</p>
-              <p
-                className={`font-semibold ${
-                  fund.profitability.threeYears >= 0 ? 'text-green-600' : 'text-red-600'
-                }`}
-              >
-                {(fund.profitability.threeYears * 100).toFixed(1)}
-              </p>
-            </div>
-            <div className='text-center'>
-              <p className='text-gray-500 mb-1'>5 years</p>
-              <p
-                className={`font-semibold ${
-                  fund.profitability.fiveYears >= 0 ? 'text-green-600' : 'text-red-600'
-                }`}
-              >
-                {(fund.profitability.fiveYears * 100).toFixed(1)}
-              </p>
-            </div>
+          <div className='flex justify-between'>
+            <ProfitabilityItem label='YTD' value={fund.profitability.YTD} />
+            <ProfitabilityItem label='1 year' value={fund.profitability.oneYear} />
+            <ProfitabilityItem label='3 years' value={fund.profitability.threeYears} />
+            <ProfitabilityItem label='5 years' value={fund.profitability.fiveYears} />
           </div>
         </div>
       </div>
