@@ -4,21 +4,26 @@ export const api = {
   baseURL: API_BASE_URL,
 
   async fetchWrapper(endpoint: string, options?: RequestInit) {
-    const url = `${API_BASE_URL}${endpoint}`;
+    try {
+      const url = `${API_BASE_URL}${endpoint}`;
 
-    const { headers, ...rest } = options || {};
-    const response = await fetch(url, {
-      ...rest,
-      headers: {
-        'Content-Type': 'application/json',
-        ...headers,
-      },
-    });
+      const { headers, ...rest } = options || {};
+      const response = await fetch(url, {
+        ...rest,
+        headers: {
+          'Content-Type': 'application/json',
+          ...headers,
+        },
+      });
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      return response.json();
+    } catch (error) {
+      console.error('Error fetching data:', error);
+      throw error;
     }
-
-    return response.json();
   },
 };
