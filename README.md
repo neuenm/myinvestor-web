@@ -6,6 +6,12 @@ Install dependencies:
 npm i
 ```
 
+Setup .env file with:
+
+```bash
+NEXT_PUBLIC_API_URL="http://localhost:3000"
+```
+
 Run the development server:
 
 ```bash
