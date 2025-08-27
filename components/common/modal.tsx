@@ -73,6 +73,8 @@ export default function Modal({
       className='backdrop:bg-black/50 backdrop:backdrop-blur-sm p-0 rounded-lg shadow-2xl border-0 bg-transparent'
       onClick={handleOverlayClick}
       onKeyDown={handleKeyDown}
+      role='dialog'
+      aria-modal='true'
     >
       <div
         className={`bg-white rounded-lg shadow-xl ${sizeClasses[size]} w-full max-h-[90vh] overflow-hidden`}
