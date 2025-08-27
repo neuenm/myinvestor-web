@@ -30,11 +30,11 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-blue-50 px-4 md:px-12 py-6 min-h-screen`}
       >
         <QueryProvider>
-          <div className='flex flex-col md:flex-row '>
-            <div className='w-full md:w-1/4 pt-6'>
+          <div className='flex flex-col lg:flex-row '>
+            <div className='w-full lg:w-1/4 pt-6'>
               <LateralMenu />
             </div>
-            <div className='w-full md:w-3/4'>{children}</div>
+            <div className='w-full lg:w-3/4'>{children}</div>
           </div>
         </QueryProvider>
       </body>

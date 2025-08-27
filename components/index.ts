@@ -1,10 +1,10 @@
-export { default as FundCard } from './funds/fundCard';
+export { default as FundCard } from './funds/fundItem';
 export { default as Button } from './common/button';
 export { default as Pagination } from './common/pagination';
 export { default as Modal } from './common/modal';
 export { default as Input } from './forms/Input';
 export { default as Container } from './common/container';
-export { default as ProfitabilityItem } from './common/profitabilityItem';
-export { default as PortfolioItem } from './common/portfolioItem';
+export { default as ProfitabilityItem } from './funds/profitabilityItem';
+export { default as PortfolioItem } from './portfolio/portfolioItem';
 export { default as EmptyList } from './common/emptyList';
 export { default as LateralMenu } from './common/lateralMenu';
